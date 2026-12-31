@@ -1,0 +1,147 @@
+# LAT clusters around one T cell receptor (TCR). Wild type; model.py makes the two mutants by changing the rule phos132.
+#
+# LAT(b1,b2,b3,z,e,p~0~1,k~0~1)
+#   b1,b2,b3  tyrosines Y171, Y191 and Y226: weak bonds, which stand for a Grb2-SOS1 cross-link
+#   z         tyrosine Y132: strong bonds to b1, b2 or b3, which stand for a cross-link through PLCg1. Needs k~1
+#   e         where the kinase holds LAT
+#   p, k      phosphorylated (1) or not (0): p for Y171, Y191 and Y226 together, k for Y132
+# T(d,d,d,d,s~on~off) is the TCR with its kinase.
+#
+# Rates are per second. The rules with two reactants (dock, on_...) use the usual constant per pair of molecules in a well-mixed box.
+# On the lattice, two molecules that touch then react at (constant x sites / 4), and there are 2500 sites: dock is 5000 per second.
+# close_... is the rate for two molecules that already touch, so this file is meant for ezgillespz's lattice.
+#
+# After White et al., PNAS 2025, https://doi.org/10.1073/pnas.2422787122. Five numbers behind the rates were fitted; see README.md.
+begin model
+begin molecule types
+  LAT(b1,b2,b3,z,e,p~0~1,k~0~1)
+  T(d,d,d,d,s~on~off)
+end molecule types
+begin seed species
+  T(d,d,d,d,s~on) 1
+  LAT(b1,b2,b3,z,e,p~0,k~0) 750
+end seed species
+begin reaction rules
+  # The TCR has four places (d) where LAT can dock while it is on. LAT docks with its kinase site e.
+  # A docked LAT is phosphorylated (p) at its three weak sites, and separately at Y132 (k).
+  dock: T(d,s~on) + LAT(e,p~0) -> T(d!1,s~on).LAT(e!1,p~0) 8
+  undock: T(d!1).LAT(e!1) -> T(d) + LAT(e) 200
+  undock_ring: T(d!1).LAT(e!1) -> T(d).LAT(e) 200
+  phos: LAT(e!+,p~0) -> LAT(e!+,p~1) 999.003
+  phos132: LAT(e!+,k~0) -> LAT(e!+,k~1) 119.9
+
+  # The TCR switches off, after 36 seconds on average.
+  off: T(s~on) -> T(s~off) 0.028
+
+  # LAT that has lost its phosphates loses the one at Y132 too.
+  reset: LAT(p~0,k~1,e) -> LAT(p~0,k~0,e) 100
+
+  # Bonds. Each pair of sites has the same set of rules:
+  #   on     two clusters that touch are joined       off    a bond breaks, and the cluster falls in two
+  #   close  two LATs of one cluster are bonded       open   a bond breaks, and the cluster holds together
+  #   roff, ropen: the same as off and open, but fast, because one of the two LATs has lost its phosphates
+  #
+  # Weak bond between b1 and b1.
+  on_b1b1: LAT(b1,p~1) + LAT(b1,p~1) -> LAT(b1!1,p~1).LAT(b1!1,p~1) 0.000344083
+  close_b1b1: LAT(b1,p~1).LAT(b1,p~1) -> LAT(b1!1,p~1).LAT(b1!1,p~1) 916.597
+  off_b1b1: LAT(b1!1).LAT(b1!1) -> LAT(b1) + LAT(b1) 3.66
+  open_b1b1: LAT(b1!1).LAT(b1!1) -> LAT(b1).LAT(b1) 3.66
+  roff_b1b1: LAT(b1!1,p~0).LAT(b1!1) -> LAT(b1,p~0) + LAT(b1) 100
+  ropen_b1b1: LAT(b1!1,p~0).LAT(b1!1) -> LAT(b1,p~0).LAT(b1) 100
+
+  # Weak bond between b1 and b2.
+  on_b1b2: LAT(b1,p~1) + LAT(b2,p~1) -> LAT(b1!1,p~1).LAT(b2!1,p~1) 0.000344083
+  close_b1b2: LAT(b1,p~1).LAT(b2,p~1) -> LAT(b1!1,p~1).LAT(b2!1,p~1) 916.597
+  off_b1b2: LAT(b1!1).LAT(b2!1) -> LAT(b1) + LAT(b2) 3.66
+  open_b1b2: LAT(b1!1).LAT(b2!1) -> LAT(b1).LAT(b2) 3.66
+  roff_b1b2: LAT(b1!1,p~0).LAT(b2!1) -> LAT(b1,p~0) + LAT(b2) 100
+  ropen_b1b2: LAT(b1!1,p~0).LAT(b2!1) -> LAT(b1,p~0).LAT(b2) 100
+  roff_b2b1: LAT(b2!1,p~0).LAT(b1!1) -> LAT(b2,p~0) + LAT(b1) 100
+  ropen_b2b1: LAT(b2!1,p~0).LAT(b1!1) -> LAT(b2,p~0).LAT(b1) 100
+
+  # Weak bond between b1 and b3.
+  on_b1b3: LAT(b1,p~1) + LAT(b3,p~1) -> LAT(b1!1,p~1).LAT(b3!1,p~1) 0.000344083
+  close_b1b3: LAT(b1,p~1).LAT(b3,p~1) -> LAT(b1!1,p~1).LAT(b3!1,p~1) 916.597
+  off_b1b3: LAT(b1!1).LAT(b3!1) -> LAT(b1) + LAT(b3) 3.66
+  open_b1b3: LAT(b1!1).LAT(b3!1) -> LAT(b1).LAT(b3) 3.66
+  roff_b1b3: LAT(b1!1,p~0).LAT(b3!1) -> LAT(b1,p~0) + LAT(b3) 100
+  ropen_b1b3: LAT(b1!1,p~0).LAT(b3!1) -> LAT(b1,p~0).LAT(b3) 100
+  roff_b3b1: LAT(b3!1,p~0).LAT(b1!1) -> LAT(b3,p~0) + LAT(b1) 100
+  ropen_b3b1: LAT(b3!1,p~0).LAT(b1!1) -> LAT(b3,p~0).LAT(b1) 100
+
+  # Weak bond between b2 and b2.
+  on_b2b2: LAT(b2,p~1) + LAT(b2,p~1) -> LAT(b2!1,p~1).LAT(b2!1,p~1) 0.000344083
+  close_b2b2: LAT(b2,p~1).LAT(b2,p~1) -> LAT(b2!1,p~1).LAT(b2!1,p~1) 916.597
+  off_b2b2: LAT(b2!1).LAT(b2!1) -> LAT(b2) + LAT(b2) 3.66
+  open_b2b2: LAT(b2!1).LAT(b2!1) -> LAT(b2).LAT(b2) 3.66
+  roff_b2b2: LAT(b2!1,p~0).LAT(b2!1) -> LAT(b2,p~0) + LAT(b2) 100
+  ropen_b2b2: LAT(b2!1,p~0).LAT(b2!1) -> LAT(b2,p~0).LAT(b2) 100
+
+  # Weak bond between b2 and b3.
+  on_b2b3: LAT(b2,p~1) + LAT(b3,p~1) -> LAT(b2!1,p~1).LAT(b3!1,p~1) 0.000344083
+  close_b2b3: LAT(b2,p~1).LAT(b3,p~1) -> LAT(b2!1,p~1).LAT(b3!1,p~1) 916.597
+  off_b2b3: LAT(b2!1).LAT(b3!1) -> LAT(b2) + LAT(b3) 3.66
+  open_b2b3: LAT(b2!1).LAT(b3!1) -> LAT(b2).LAT(b3) 3.66
+  roff_b2b3: LAT(b2!1,p~0).LAT(b3!1) -> LAT(b2,p~0) + LAT(b3) 100
+  ropen_b2b3: LAT(b2!1,p~0).LAT(b3!1) -> LAT(b2,p~0).LAT(b3) 100
+  roff_b3b2: LAT(b3!1,p~0).LAT(b2!1) -> LAT(b3,p~0) + LAT(b2) 100
+  ropen_b3b2: LAT(b3!1,p~0).LAT(b2!1) -> LAT(b3,p~0).LAT(b2) 100
+
+  # Weak bond between b3 and b3.
+  on_b3b3: LAT(b3,p~1) + LAT(b3,p~1) -> LAT(b3!1,p~1).LAT(b3!1,p~1) 0.000344083
+  close_b3b3: LAT(b3,p~1).LAT(b3,p~1) -> LAT(b3!1,p~1).LAT(b3!1,p~1) 916.597
+  off_b3b3: LAT(b3!1).LAT(b3!1) -> LAT(b3) + LAT(b3) 3.66
+  open_b3b3: LAT(b3!1).LAT(b3!1) -> LAT(b3).LAT(b3) 3.66
+  roff_b3b3: LAT(b3!1,p~0).LAT(b3!1) -> LAT(b3,p~0) + LAT(b3) 100
+  ropen_b3b3: LAT(b3!1,p~0).LAT(b3!1) -> LAT(b3,p~0).LAT(b3) 100
+
+  # Strong bond between z and b1.
+  on_zb1: LAT(z,p~1,k~1) + LAT(b1,p~1) -> LAT(z!1,p~1,k~1).LAT(b1!1,p~1) 0.00275267
+  close_zb1: LAT(z,p~1,k~1).LAT(b1,p~1) -> LAT(z!1,p~1,k~1).LAT(b1!1,p~1) 2749.79
+  off_zb1: LAT(z!1).LAT(b1!1) -> LAT(z) + LAT(b1) 0.00664
+  open_zb1: LAT(z!1).LAT(b1!1) -> LAT(z).LAT(b1) 0.00664
+  roff_zb1: LAT(z!1,p~0).LAT(b1!1) -> LAT(z,p~0) + LAT(b1) 100
+  ropen_zb1: LAT(z!1,p~0).LAT(b1!1) -> LAT(z,p~0).LAT(b1) 100
+  roff_b1z: LAT(b1!1,p~0).LAT(z!1) -> LAT(b1,p~0) + LAT(z) 100
+  ropen_b1z: LAT(b1!1,p~0).LAT(z!1) -> LAT(b1,p~0).LAT(z) 100
+
+  # Strong bond between z and b2.
+  on_zb2: LAT(z,p~1,k~1) + LAT(b2,p~1) -> LAT(z!1,p~1,k~1).LAT(b2!1,p~1) 0.00275267
+  close_zb2: LAT(z,p~1,k~1).LAT(b2,p~1) -> LAT(z!1,p~1,k~1).LAT(b2!1,p~1) 2749.79
+  off_zb2: LAT(z!1).LAT(b2!1) -> LAT(z) + LAT(b2) 0.00664
+  open_zb2: LAT(z!1).LAT(b2!1) -> LAT(z).LAT(b2) 0.00664
+  roff_zb2: LAT(z!1,p~0).LAT(b2!1) -> LAT(z,p~0) + LAT(b2) 100
+  ropen_zb2: LAT(z!1,p~0).LAT(b2!1) -> LAT(z,p~0).LAT(b2) 100
+  roff_b2z: LAT(b2!1,p~0).LAT(z!1) -> LAT(b2,p~0) + LAT(z) 100
+  ropen_b2z: LAT(b2!1,p~0).LAT(z!1) -> LAT(b2,p~0).LAT(z) 100
+
+  # Strong bond between z and b3.
+  on_zb3: LAT(z,p~1,k~1) + LAT(b3,p~1) -> LAT(z!1,p~1,k~1).LAT(b3!1,p~1) 0.00275267
+  close_zb3: LAT(z,p~1,k~1).LAT(b3,p~1) -> LAT(z!1,p~1,k~1).LAT(b3!1,p~1) 2749.79
+  off_zb3: LAT(z!1).LAT(b3!1) -> LAT(z) + LAT(b3) 0.00664
+  open_zb3: LAT(z!1).LAT(b3!1) -> LAT(z).LAT(b3) 0.00664
+  roff_zb3: LAT(z!1,p~0).LAT(b3!1) -> LAT(z,p~0) + LAT(b3) 100
+  ropen_zb3: LAT(z!1,p~0).LAT(b3!1) -> LAT(z,p~0).LAT(b3) 100
+  roff_b3z: LAT(b3!1,p~0).LAT(z!1) -> LAT(b3,p~0) + LAT(z) 100
+  ropen_b3z: LAT(b3!1,p~0).LAT(z!1) -> LAT(b3,p~0).LAT(z) 100
+
+  # Phosphatases remove the phosphates, more slowly the more bonds a LAT has.
+  # The four digits say which of b1, b2, b3 and z are bonded.
+  dep_0000: LAT(b1,b2,b3,z,p~1) -> LAT(b1,b2,b3,z,p~0) 1.02711
+  dep_0001: LAT(b1,b2,b3,z!+,p~1) -> LAT(b1,b2,b3,z!+,p~0) 0.0206253
+  dep_0010: LAT(b1,b2,b3!+,z,p~1) -> LAT(b1,b2,b3!+,z,p~0) 0.878351
+  dep_0011: LAT(b1,b2,b3!+,z!+,p~1) -> LAT(b1,b2,b3!+,z!+,p~0) 0.00972665
+  dep_0100: LAT(b1,b2!+,b3,z,p~1) -> LAT(b1,b2!+,b3,z,p~0) 0.878351
+  dep_0101: LAT(b1,b2!+,b3,z!+,p~1) -> LAT(b1,b2!+,b3,z!+,p~0) 0.00972665
+  dep_0110: LAT(b1,b2!+,b3!+,z,p~1) -> LAT(b1,b2!+,b3!+,z,p~0) 0.426723
+  dep_0111: LAT(b1,b2!+,b3!+,z!+,p~1) -> LAT(b1,b2!+,b3!+,z!+,p~0) 0.00823401
+  dep_1000: LAT(b1!+,b2,b3,z,p~1) -> LAT(b1!+,b2,b3,z,p~0) 0.878351
+  dep_1001: LAT(b1!+,b2,b3,z!+,p~1) -> LAT(b1!+,b2,b3,z!+,p~0) 0.00972665
+  dep_1010: LAT(b1!+,b2,b3!+,z,p~1) -> LAT(b1!+,b2,b3!+,z,p~0) 0.426723
+  dep_1011: LAT(b1!+,b2,b3!+,z!+,p~1) -> LAT(b1!+,b2,b3!+,z!+,p~0) 0.00823401
+  dep_1100: LAT(b1!+,b2!+,b3,z,p~1) -> LAT(b1!+,b2!+,b3,z,p~0) 0.426723
+  dep_1101: LAT(b1!+,b2!+,b3,z!+,p~1) -> LAT(b1!+,b2!+,b3,z!+,p~0) 0.00823401
+  dep_1110: LAT(b1!+,b2!+,b3!+,z,p~1) -> LAT(b1!+,b2!+,b3!+,z,p~0) 0.0946167
+  dep_1111: LAT(b1!+,b2!+,b3!+,z!+,p~1) -> LAT(b1!+,b2!+,b3!+,z!+,p~0) 0.00803168
+end reaction rules
+end model

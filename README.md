@@ -9,6 +9,7 @@ One small model a day, each about a question where chance matters. Every folder 
 | 3 | [The color of luck](https://rpdanko.github.io/blog/color-of-luck/) | [03-the-color-of-luck](03-the-color-of-luck) |
 | 4 | [Unlucky twice](https://rpdanko.github.io/blog/unlucky-twice/) | [04-unlucky-twice](04-unlucky-twice) |
 | 5 | [How bacteria take a vote](https://rpdanko.github.io/blog/how-bacteria-vote/) | [05-how-bacteria-vote](05-how-bacteria-vote) |
+| 6 | [Simulating LAT clusters around a single T cell receptor](06-lat-clusters/README.md) | [06-lat-clusters](06-lat-clusters) |
 | 7 | [How a bacterium finds its middle](https://rpdanko.github.io/blog/finding-the-middle/) | [07-finding-the-middle](07-finding-the-middle) |
 
 More posts: [rpdanko.github.io/blog](https://rpdanko.github.io/blog/)
