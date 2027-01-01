@@ -1,0 +1,11 @@
+main seed 3101: cleared 31914 / 50000 = 0.6383 vs exact 0.6377, z +0.25
+main seed 3102: cleared 31899 / 50000 = 0.6380 vs exact 0.6377, z +0.11
+main seed 3103: cleared 31914 / 50000 = 0.6383 vs exact 0.6377, z +0.25
+main seed 3104: cleared 31690 / 50000 = 0.6338 vs exact 0.6377, z -1.83
+main pooled: 0.63709 vs exact 0.63774, z -0.61
+live seed 3201: cleared 17800 / 50000 = 0.3560 vs exact 0.3587, z -1.28
+live seed 3202: cleared 17748 / 50000 = 0.3550 vs exact 0.3587, z -1.76
+live seed 3203: cleared 17877 / 50000 = 0.3575 vs exact 0.3587, z -0.56
+live seed 3204: cleared 17845 / 50000 = 0.3569 vs exact 0.3587, z -0.86
+live pooled: 0.35635 vs exact 0.35874, z -2.23
+live, compact engine, seeds 3301/3302: cleared 35695 / 100000 = 0.3569 vs exact 0.3587, z -1.18

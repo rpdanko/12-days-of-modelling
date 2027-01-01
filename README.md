@@ -11,6 +11,7 @@ One small model a day, each about a question where chance matters. Every folder 
 | 5 | [How bacteria take a vote](https://rpdanko.github.io/blog/how-bacteria-vote/) | [05-how-bacteria-vote](05-how-bacteria-vote) |
 | 6 | [Simulating LAT clusters around a single T cell receptor](06-lat-clusters/README.md) | [06-lat-clusters](06-lat-clusters) |
 | 7 | [How a bacterium finds its middle](https://rpdanko.github.io/blog/finding-the-middle/) | [07-finding-the-middle](07-finding-the-middle) |
+| 8 | [Sleeping through the drug](https://rpdanko.github.io/blog/sleeping-through-the-drug/) | [08-sleeping-through-the-drug](08-sleeping-through-the-drug) |
 
 More posts: [rpdanko.github.io/blog](https://rpdanko.github.io/blog/)
 

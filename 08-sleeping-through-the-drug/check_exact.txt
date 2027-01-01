@@ -1,0 +1,11 @@
+# the check of gelens.py (the public ezgillespz growth engine) against an exact calculation of the same model
+# ezgillespz 0.1.0; exact reference: the lineage law on a truncated grid of states, solved with a matrix exponential (not published); N 100000 cells per start, t 2 s
+    [gelens_kill0: 76 species, 1165 reactions, scale 2^48, worst constant rounding 1.56e-05]
+  L1 S1 no drug                                p 0.566 (df 165, chi2 161.3; grid 276480 states, exact off-grid 7.03e-03, dead 0.0000; sampled dead 0.0000, divided 0.0349)  PASS
+    [gelens_kill0: 76 species, 1165 reactions, scale 2^48, worst constant rounding 1.56e-05]
+  L2 S2 no drug                                p 0.459 (df 121, chi2 121.9; grid 276480 states, exact off-grid 1.64e-02, dead 0.0000; sampled dead 0.0000, divided 0.0356)  PASS
+    [gelens_kill20: 76 species, 1226 reactions, scale 2^48, worst constant rounding 1.56e-05]
+  L3 S3 kmax 20                                p 0.419 (df 45, chi2 46.3; grid 344064 states, exact off-grid 8.30e-03, dead 0.0058; sampled dead 0.0058, divided 0.0180)  PASS
+    [gelens_kill0: 76 species, 1165 reactions, scale 2^48, worst constant rounding 1.56e-05]
+  K control: S1, tx x 0.8 (must be rejected)   p 1.12e-120 (df 165, chi2 1006.2; grid 276480 states, exact off-grid 7.03e-03, dead 0.0000; sampled dead 0.0000, divided 0.0364)  PASS
+VERDICT: PASS  (17 s)
