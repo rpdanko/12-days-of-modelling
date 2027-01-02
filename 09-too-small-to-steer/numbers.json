@@ -1,0 +1,640 @@
+{
+ "about": "Every number in the post: its script and seed(s). Which rates are measured and which are chosen: chemo.py. Swimming cells: ezgillespz.moving; cells held still: pathway.py in ezgillespz (compact kernel, thin=True).",
+ "constants": {
+  "RECEPTORS": 14000,
+  "CHER": 140,
+  "CHEB": 240,
+  "TEAM": 6,
+  "E1": 2.0,
+  "M0": 0.5,
+  "KI": 18.2,
+  "KA": 2935.483870967742,
+  "ASTAR": 0.3333333333333333,
+  "HILL": 10.0,
+  "RUN": 1.0,
+  "TUMBLE": 0.1,
+  "SPEED": 20.0,
+  "MEMORY": 10.0,
+  "WINDOW": 0.2,
+  "MOTOR_MAX": 100.0,
+  "derived": {
+   "kR_per_CheR_per_s": 1.25,
+   "kB_per_CheB_per_s": 1.4583333333333335,
+   "motor_W_per_s": 3.1622776601683795,
+   "motor_AK": 0.41964180393138906
+  }
+ },
+ "chosen": [
+  "RUN 1 s and TUMBLE 0.1 s at rest (typical values reported)",
+  "MEMORY 10 s",
+  "MOTOR_MAX 100 per s",
+  "teams of 6, E1, M0, KI, KA: published fits, treated as chosen",
+  "CheR, CheB per cell Poisson about 140, 240 (the least spread; real cells vary more)",
+  "new heading uniform at random; no rotational diffusion; one motor stands for the cell",
+  "slope c = 100 exp(x / 1000 um) uM MeAsp; spot 1 uM + 1000 uM Gaussian, sd 200 um, 400 um away"
+ ],
+ "memory": {
+  "memory_s": 10.0,
+  "script": "step.py",
+  "seeds": [
+   5101,
+   5102
+  ],
+  "enzyme_seed": 5001,
+  "step_uM": 5.0,
+  "cells": 2000,
+  "signal_half_return_s": 11.500000000000036,
+  "tumble_readiness_half_return_s": 22.200000000000188,
+  "tumble_readiness_before_per_s": 1.0548510200147112,
+  "tumble_readiness_lowest_per_s": 0.003681260009774115,
+  "tumble_readiness_60_90s_after_per_s": 1.0524710065616574,
+  "after_removal_readiness_highest_per_s": 34.669255385510155,
+  "after_removal_readiness_half_return_s": 2.8999999999984283,
+  "tumbles_per_s_before": 0.92155,
+  "tumbles_per_s_60_90s_after": 0.9159302325581394,
+  "average_cells": {
+   "cells": 2000,
+   "seed": 5102,
+   "enzyme_seed": null,
+   "step_uM": 5.0,
+   "signal_before": 0.3333689530901543,
+   "signal_lowest_after_step": 0.10636824131404786,
+   "signal_half_return_s": 11.500000000000036,
+   "signal_60_90s_after": 0.33297600723072235,
+   "readiness_before_per_s": 1.0026919379595278,
+   "readiness_lowest": 0.0033287310052973586,
+   "readiness_half_return_s": 22.700000000000195,
+   "readiness_60_90s_after": 0.9984466857611404,
+   "readiness_highest_after_removal": 34.355205838093056,
+   "readiness_half_return_after_removal_s": 2.8999999999984283,
+   "tumbles_per_s_before": 0.9152499999999999,
+   "tumbles_per_s_60_90s_after": 0.9041196013289036,
+   "share_tumbling_before": 0.09076732673267326
+  },
+  "pulse": {
+   "script": "pulse.py",
+   "average": {
+    "cells": 2000,
+    "seed": 6102,
+    "enzyme_seed": null,
+    "pulse_uM": 5.0,
+    "pulse_s": 1.0,
+    "readiness_before_per_s": 1.0017204929354033,
+    "readiness_lowest_during_pulse": 0.0033251185235914187,
+    "overshoot_peak_per_s": 1.3909100442541298,
+    "overshoot_peak_at_s": 1.0999999999999766,
+    "overshoot_half_gone_at_s": 7.399999999999977,
+    "readiness_20_30s_per_s": 1.0384016426610054
+   },
+   "poisson": {
+    "cells": 2000,
+    "seed": 6101,
+    "enzyme_seed": 5001,
+    "pulse_uM": 5.0,
+    "pulse_s": 1.0,
+    "readiness_before_per_s": 1.056133648496616,
+    "readiness_lowest_during_pulse": 0.003680256711874646,
+    "overshoot_peak_per_s": 1.4659143264411847,
+    "overshoot_peak_at_s": 1.0999999999999766,
+    "overshoot_half_gone_at_s": 7.099999999999973,
+    "readiness_20_30s_per_s": 1.0937762957356885
+   }
+  }
+ },
+ "at_rest": {
+  "script": "runs.py slope",
+  "seed": 1104,
+  "cells": 2000,
+  "seconds": 600.0,
+  "run_mean_s_chosen": 1.0,
+  "tumble_mean_s_chosen": 0.1,
+  "speed_um_s_chosen": 20.0,
+  "tumbles_per_s_average_cells": 0.910405,
+  "share_tumbling_average_cells": 0.0919151900762679,
+  "run_cv_average_cells": 1.0050086222992587,
+  "share_runs_over_5s_average_cells": 0.006780404448383943,
+  "run_cv_poisson_cells": 1.1269651078412146,
+  "share_runs_over_5s_poisson_cells": 0.011695906432748537,
+  "share_runs_over_5s_steady_rate": 0.006456396811861359,
+  "runs_recorded": {
+   "average": 109433,
+   "poisson": 109782
+  }
+ },
+ "slope": {
+  "script": "runs.py slope",
+  "seed": 1101,
+  "enzyme_seed": 1001,
+  "cells": 2000,
+  "seconds": 600.0,
+  "food": [
+   1.0,
+   100.0,
+   1000.0
+  ],
+  "drift_um_s": 5.629665156898498,
+  "drift_se": 0.04209986587842003,
+  "drift_share_of_speed": 0.2814832578449249,
+  "completed_run_toward_richer_mean_s": 2.019062539687025,
+  "completed_run_away_mean_s": 0.9646786980073783,
+  "tumbles_per_s": 0.6161816666666666,
+  "no_slope": {
+   "seed": 1103,
+   "drift_um_s": -0.003301561161018908,
+   "drift_se": 0.0178739002648514,
+   "tumbles_per_s": 0.9149533333333334
+  },
+  "average_cells": {
+   "seed": 1102,
+   "drift_um_s": 5.8787475779215494,
+   "drift_se": 0.026505281699887025
+  },
+  "front_to_back": {
+   "cell_um": 2.0,
+   "share_more_food_across_cell": 0.002002001334000303,
+   "share_more_food_over_4s_swim": 0.08328706767495864,
+   "doubling_distance_um": 693.1471805599452
+  },
+  "long_runs": {
+   "poisson_slope": {
+    "engine": "chemo.swim_ezg, ezgillespz 0.2.3, cpu",
+    "script": "runstats.py",
+    "seed": 1101,
+    "enzyme_seed": 1001,
+    "cells": 2000,
+    "seconds": 600.0,
+    "completed_runs": 740743,
+    "drift_um_s_same_as_runs_py": 5.6017537117004395,
+    "share_runs_over_5s": 0.03608538993956068,
+    "share_runs_over_10s": 0.011784114058452122,
+    "share_runs_over_30s": 0.003518089269827727,
+    "share_run_time_in_runs_over_5s": 0.40764827480634325,
+    "share_run_time_in_runs_over_10s": 0.2974953706553788,
+    "share_run_time_in_runs_over_30s": 0.2112607020376008,
+    "longest_run_s": 276.99739341346503,
+    "mean_completed_run_s": 1.4804038094955594
+   },
+   "poisson_flat": {
+    "engine": "chemo.swim_ezg, ezgillespz 0.2.3, cpu",
+    "script": "runstats.py",
+    "seed": 1103,
+    "enzyme_seed": 1001,
+    "cells": 2000,
+    "seconds": 600.0,
+    "completed_runs": 1095271,
+    "drift_um_s_same_as_runs_py": 0.00329146021977067,
+    "share_runs_over_5s": 0.011764211779550449,
+    "share_runs_over_10s": 0.0005532877251383447,
+    "share_runs_over_30s": 0.0,
+    "share_run_time_in_runs_over_5s": 0.07897789860710484,
+    "share_run_time_in_runs_over_10s": 0.006918256709548575,
+    "share_run_time_in_runs_over_30s": 0.0,
+    "longest_run_s": 27.76141886104233,
+    "mean_completed_run_s": 0.9749378262822642
+   }
+  }
+ },
+ "try_it": {
+  "script": "try_it.py (model.py as shipped, MEMORY 10, 1, 100)",
+  "seed": 2027,
+  "cells": 200,
+  "seconds": 300,
+  "memory_10_s": {
+   "slope_drift_um_s": 7.83,
+   "slope_drift_se": 0.3,
+   "slope_tumbles_per_s": 0.51,
+   "flat_drift_um_s": 0.06,
+   "flat_drift_se": 0.08,
+   "flat_tumbles_per_s": 0.9
+  },
+  "memory_1_s": {
+   "slope_drift_um_s": 1.54,
+   "slope_drift_se": 0.09,
+   "slope_tumbles_per_s": 0.88,
+   "flat_drift_um_s": -0.06,
+   "flat_drift_se": 0.09,
+   "flat_tumbles_per_s": 0.9
+  },
+  "memory_100_s": {
+   "slope_drift_um_s": 13.26,
+   "slope_drift_se": 0.38,
+   "slope_tumbles_per_s": 0.23,
+   "flat_drift_um_s": -0.0,
+   "flat_drift_se": 0.08,
+   "flat_tumbles_per_s": 0.89
+  },
+  "also_500_cells": {
+   "script": "runs.py memory",
+   "seed": 2101,
+   "enzyme_seed": 2001,
+   "memory_x0.1": {
+    "drift_um_s": 1.5291858690965177,
+    "drift_se": 0.05737362584759486
+   },
+   "memory_x1": {
+    "drift_um_s": 7.992269215789238,
+    "drift_se": 0.18644905489083044
+   },
+   "memory_x10": {
+    "drift_um_s": 12.864881289145153,
+    "drift_se": 0.24366135661507532
+   }
+  }
+ },
+ "spot": {
+  "script": "runs.py spot",
+  "seeds": {
+   "poisson": 3101,
+   "average": 3102
+  },
+  "enzyme_seed": 3001,
+  "poisson": {
+   "cells": 1000,
+   "seconds": 600.0,
+   "seed": 3101,
+   "enzyme_seed": 3001,
+   "food": [
+    2.0,
+    1.0,
+    1000.0,
+    400.0,
+    0.0,
+    200.0
+   ],
+   "near_um": 100.0,
+   "start_distance_um": 400.0,
+   "share_near_at_end": 0.521,
+   "share_near_at_t": {
+    "60": 0.082,
+    "120": 0.288,
+    "300": 0.481,
+    "600": 0.521
+   },
+   "share_farther_than_start_at_end": 0.0,
+   "share_reached_by_end": 1.0,
+   "time_half_reached_s": 64.0,
+   "first_arrival_q10_50_90_s": [
+    18.0,
+    64.25,
+    128.60000000000002
+   ],
+   "mean_distance_at_t": {
+    "0": 400.0,
+    "60": 213.56649780273438,
+    "120": 137.3106231689453,
+    "300": 105.15320587158203,
+    "600": 101.135986328125
+   }
+  },
+  "average": {
+   "cells": 1000,
+   "seconds": 600.0,
+   "seed": 3102,
+   "enzyme_seed": null,
+   "food": [
+    2.0,
+    1.0,
+    1000.0,
+    400.0,
+    0.0,
+    200.0
+   ],
+   "near_um": 100.0,
+   "start_distance_um": 400.0,
+   "share_near_at_end": 0.483,
+   "share_near_at_t": {
+    "60": 0.103,
+    "120": 0.29,
+    "300": 0.488,
+    "600": 0.483
+   },
+   "share_farther_than_start_at_end": 0.0,
+   "share_reached_by_end": 1.0,
+   "time_half_reached_s": 61.5,
+   "first_arrival_q10_50_90_s": [
+    17.5,
+    61.75,
+    123.5
+   ],
+   "mean_distance_at_t": {
+    "0": 400.0,
+    "60": 206.30239868164062,
+    "120": 135.39862060546875,
+    "300": 101.22967529296875,
+    "600": 104.66014099121094
+   }
+  }
+ },
+ "chance": {
+  "script": "percell.py (exact per cell, exact.py) + runs.py slope",
+  "cells": 2000,
+  "enzyme_seed": 1001,
+  "food_uM": 100.0,
+  "cher_q10_50_90": [
+   125.0,
+   139.0,
+   155.10000000000014
+  ],
+  "cheb_q10_50_90": [
+   220.0,
+   240.0,
+   261.0
+  ],
+  "set_point_q10_50_90": [
+   0.3034483584568216,
+   0.3327705853955161,
+   0.36557748628403436
+  ],
+  "share_tumbling_exact_q10_50_90": [
+   0.03823797718482259,
+   0.09063027849873652,
+   0.20247680898288362
+  ],
+  "share_tumbling_ratio_q90_over_q10": 5.2951757360023395,
+  "tumbles_per_s_exact_q10_50_90": [
+   0.6033335162456654,
+   0.903610460775524,
+   1.2654652937570559
+  ],
+  "tumbles_per_s_ratio_q90_over_q10": 2.0974556521103054,
+  "share_tumbling_mean_over_cells": 0.10641881997698044,
+  "tumbles_per_s_mean_over_cells": 0.9142798171321952,
+  "averaged_model": {
+   "share_tumbling": 0.09090909090909087,
+   "tumbles_per_s": 0.909090909090909,
+   "signal": 0.3333333333333333
+  },
+  "average_cell_exact": {
+   "tumbling": 0.09202541230216643,
+   "tumbles_per_s": 0.9098525840382383,
+   "mean_A": 0.333333333333333,
+   "sd_A": 0.006505535799706378,
+   "edge_mass": 5.0346497969225335e-17
+  },
+  "counted_flat_tumbles_per_s_q10_50_90": [
+   0.595,
+   0.9033333333333333,
+   1.2668333333333335
+  ],
+  "counted_vs_exact_per_cell_corr": 0.9894249859638131,
+  "slope_drift_um_s_by_resting_tumbling": {
+   "least_tumbling_tenth": 7.549641132354736,
+   "most_tumbling_tenth": 2.7750182151794434,
+   "least_tumbling_tenth_se": 0.07306017726659775,
+   "most_tumbling_tenth_se": 0.11017445474863052,
+   "all": 5.629664897918701,
+   "least_share_tumbling": 0.02787481589613976,
+   "most_share_tumbling": 0.2545034482207666
+  },
+  "signal_noise": {
+   "sd_over_mean_exact_average_cell": 0.019516607399119156,
+   "measured_for_comparison": "0.44 (Keegstra 2017, the blog post's references)",
+   "correlation_time_s_recorded": 10.0,
+   "memory_s": 10.0,
+   "recorded_cells": 20,
+   "grid_s": 0.5,
+   "source": "ep10_average_flat.npz rec (seed 1104)"
+  },
+  "wall_s": 40.5
+ },
+ "checks": {
+  "swimmer_vs_exact_law": {
+   "script": "check_swim.py",
+   "printout": "check_swim.txt",
+   "passed": true,
+   "cells": 20000,
+   "seeds": [
+    4242,
+    4243
+   ],
+   "comparisons": 36,
+   "pass_bar": 4.5,
+   "engine": "swim_ezg, ezgillespz 0.2.3, cpu",
+   "up the slope": {
+    "worst_z": 1.6879284405015238,
+    "worst_z_fault": 370.74001225998836
+   },
+   "down the slope": {
+    "worst_z": 2.5889120393808103,
+    "worst_z_fault": 436.64170112555144
+   }
+  },
+  "network_vs_exact_stationary": {
+   "script": "step.py",
+   "rows": [
+    {
+     "food_uM": 0.0,
+     "cells": 4000,
+     "seed": 5201,
+     "seconds": 200.0,
+     "share_tumbling": 0.0925,
+     "se": 0.0006427604729920981,
+     "exact_share_tumbling": 0.09202541230216775,
+     "z": 0.7383585608850644,
+     "tumbles_per_s": 0.90817375,
+     "exact_tumbles_per_s": 0.909852584038246
+    },
+    {
+     "food_uM": 100.0,
+     "cells": 4000,
+     "seed": 5202,
+     "seconds": 200.0,
+     "share_tumbling": 0.09045,
+     "se": 0.0008589741197856536,
+     "exact_share_tumbling": 0.09202541230216643,
+     "z": -1.834062593829432,
+     "tumbles_per_s": 0.90792125,
+     "exact_tumbles_per_s": 0.9098525840382383
+    }
+   ]
+  },
+  "per_cell_counted_vs_exact_corr": 0.9894249859638131
+ },
+ "live": {
+  "script": "runs.py live",
+  "checks": [
+   {
+    "name": "drift",
+    "food": {
+     "kind": 1,
+     "p": [
+      100.0,
+      500.0
+     ]
+    },
+    "n": 2000,
+    "T": 200.0,
+    "enzymes": "average",
+    "seed": 4101,
+    "what": "drift",
+    "value": 12.917484807639124,
+    "se": 0.04917226637382536
+   },
+   {
+    "name": "tumbles",
+    "food": {
+     "kind": 1,
+     "p": [
+      100.0,
+      500.0
+     ]
+    },
+    "n": 2000,
+    "T": 200.0,
+    "enzymes": "average",
+    "seed": 4101,
+    "what": "tumbles",
+    "value": 0.21198499999999998,
+    "se": 0.002410935750511935
+   },
+   {
+    "name": "tumbling",
+    "food": {
+     "kind": 1,
+     "p": [
+      100.0,
+      500.0
+     ]
+    },
+    "n": 2000,
+    "T": 200.0,
+    "enzymes": "average",
+    "seed": 4101,
+    "what": "tumbling",
+    "value": 0.026609106996467808,
+    "se": 0.0005432711012537997
+   },
+   {
+    "name": "drift",
+    "food": {
+     "kind": 1,
+     "p": [
+      100.0,
+      1000.0
+     ]
+    },
+    "n": 2000,
+    "T": 300.0,
+    "enzymes": "average",
+    "seed": 4102,
+    "what": "drift",
+    "value": 7.867758930503727,
+    "se": 0.07829048740160513
+   },
+   {
+    "name": "tumbles",
+    "food": {
+     "kind": 1,
+     "p": [
+      100.0,
+      1000.0
+     ]
+    },
+    "n": 2000,
+    "T": 300.0,
+    "enzymes": "average",
+    "seed": 4102,
+    "what": "tumbles",
+    "value": 0.4775216666666666,
+    "se": 0.004114371311746576
+   },
+   {
+    "name": "tumbling",
+    "food": {
+     "kind": 1,
+     "p": [
+      100.0,
+      1000.0
+     ]
+    },
+    "n": 2000,
+    "T": 300.0,
+    "enzymes": "average",
+    "seed": 4102,
+    "what": "tumbling",
+    "value": 0.05359910457453095,
+    "se": 0.0006243541492616554
+   },
+   {
+    "name": "drift",
+    "food": {
+     "kind": 0,
+     "p": [
+      100.0
+     ]
+    },
+    "n": 2000,
+    "T": 300.0,
+    "enzymes": "average",
+    "seed": 4103,
+    "what": "drift",
+    "value": -0.00198413320070055,
+    "se": 0.02476840654270353
+   },
+   {
+    "name": "tumbles",
+    "food": {
+     "kind": 0,
+     "p": [
+      100.0
+     ]
+    },
+    "n": 2000,
+    "T": 300.0,
+    "enzymes": "average",
+    "seed": 4103,
+    "what": "tumbles",
+    "value": 0.9076483333333333,
+    "se": 0.001218634085001595
+   },
+   {
+    "name": "tumbling",
+    "food": {
+     "kind": 0,
+     "p": [
+      100.0
+     ]
+    },
+    "n": 2000,
+    "T": 300.0,
+    "enzymes": "average",
+    "seed": 4103,
+    "what": "tumbling",
+    "value": 0.09152950735351661,
+    "se": 0.00018548048917146144
+   }
+  ]
+ },
+ "tag_range": {
+  "poisson_slope": {
+   "min": 15604.0,
+   "max": 41177.0
+  },
+  "average_slope": {
+   "min": 15420.0,
+   "max": 40957.0
+  },
+  "poisson_flat": {
+   "min": 18490.0,
+   "max": 19509.0
+  },
+  "average_flat": {
+   "min": 18901.0,
+   "max": 19202.0
+  },
+  "poisson_spot": {
+   "min": 16895.0,
+   "max": 32596.0
+  },
+  "average_spot": {
+   "min": 18189.0,
+   "max": 32273.0
+  },
+  "cap": 56000,
+  "script": "tagrange.py (reads the recorded runs named)"
+ },
+ "engine": {
+  "swimming": "ezgillespz.moving (public ezgillespz 0.2.3, commit b24f67c), cpu, through chemo.swim_ezg",
+  "held_still": "ezgillespz compact kernel, thin=True (pathway.py)"
+ }
+}

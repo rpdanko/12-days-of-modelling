@@ -1,0 +1,36 @@
+Is the swimmer exact when the food it meets changes in time? A check against the exact law.
+engine: ezgillespz 0.2.3, cpu
+20000 cells, seeds 4242/4243, tags start at 19054, window 0.2 s
+up the slope: exact law 50 s; mass kept 1.000000..1.000000; edge mass max 1.95e-86
+t   10  tags mean  19446.41 (exact  19446.77, z  -1.53)  var  1088.8 (exact  1084.0, z  +0.45)  tumbling 0.0013 (exact 0.0010, z  +1.37)
+t   20  tags mean  20249.94 (exact  20249.86, z  +0.28)  var  1468.7 (exact  1449.8, z  +1.31)  tumbling 0.0002 (exact 0.0003, z  -0.50)
+t   30  tags mean  21226.07 (exact  21225.94, z  +0.47)  var  1706.5 (exact  1682.5, z  +1.42)  tumbling 0.0003 (exact 0.0001, z  +1.69)
+t   40  tags mean  22290.98 (exact  22291.26, z  -0.90)  var  1863.1 (exact  1853.7, z  +0.51)  tumbling 0.0001 (exact 0.0001, z  -0.40)
+t   50  tags mean  23407.07 (exact  23407.10, z  -0.11)  var  2000.0 (exact  1980.6, z  +0.98)  tumbling 0.0001 (exact 0.0001, z  +0.86)
+t   60  tags mean  24551.65 (exact  24551.70, z  -0.16)  var  2084.1 (exact  2070.7, z  +0.65)  tumbling 0.0000 (exact 0.0000, z  -0.93)
+up the slope, swimmer: worst |z| 1.69
+up the slope, planted fault (food read at the last whole 2 s):
+t   10  tags mean  19377.73 (exact  19446.77, z -296.55)  var  1079.5 (exact  1084.0, z  -0.41)  tumbling 0.0024 (exact 0.0010, z  +6.88)
+t   20  tags mean  20155.97 (exact  20249.86, z -348.75)  var  1449.4 (exact  1449.8, z  -0.03)  tumbling 0.0007 (exact 0.0003, z  +3.91)
+t   30  tags mean  21120.11 (exact  21225.94, z -364.86)  var  1690.5 (exact  1682.5, z  +0.47)  tumbling 0.0003 (exact 0.0001, z  +1.69)
+t   40  tags mean  22178.39 (exact  22291.26, z -370.74)  var  1845.1 (exact  1853.7, z  -0.46)  tumbling 0.0001 (exact 0.0001, z  +0.42)
+t   50  tags mean  23290.66 (exact  23407.10, z -370.04)  var  1982.7 (exact  1980.6, z  +0.10)  tumbling 0.0000 (exact 0.0001, z  -1.05)
+t   60  tags mean  24433.03 (exact  24551.70, z -368.81)  var  2068.7 (exact  2070.7, z  -0.10)  tumbling 0.0001 (exact 0.0000, z  +2.07)
+up the slope, planted fault: worst |z| 370.74
+down the slope: exact law 146 s; mass kept 1.000000..1.000000; edge mass max 3.08e-49
+t   10  tags mean  18620.81 (exact  18620.65, z  +0.72)  var  1009.8 (exact  1011.4, z  -0.15)  tumbling 0.7688 (exact 0.7693, z  -0.16)
+t   20  tags mean  17737.99 (exact  17737.77, z  +0.92)  var  1144.5 (exact  1157.2, z  -1.10)  tumbling 0.8891 (exact 0.8919, z  -1.28)
+t   30  tags mean  16731.81 (exact  16731.65, z  +0.63)  var  1180.8 (exact  1187.2, z  -0.54)  tumbling 0.9124 (exact 0.9077, z  +2.33)
+t   40  tags mean  15715.70 (exact  15715.64, z  +0.27)  var  1159.4 (exact  1190.3, z  -2.59)  tumbling 0.9000 (exact 0.9025, z  -1.22)
+t   50  tags mean  14730.88 (exact  14730.70, z  +0.73)  var  1182.9 (exact  1184.6, z  -0.15)  tumbling 0.8895 (exact 0.8883, z  +0.52)
+t   60  tags mean  13794.10 (exact  13793.96, z  +0.58)  var  1192.3 (exact  1176.2, z  +1.37)  tumbling 0.8655 (exact 0.8671, z  -0.69)
+down the slope, swimmer: worst |z| 2.59
+down the slope, planted fault (food read at the last whole 2 s):
+t   10  tags mean  18697.52 (exact  18620.65, z +341.82)  var  1008.8 (exact  1011.4, z  -0.26)  tumbling 0.6485 (exact 0.7693, z -40.54)
+t   20  tags mean  17839.19 (exact  17737.77, z +421.61)  var  1138.9 (exact  1157.2, z  -1.58)  tumbling 0.8454 (exact 0.8919, z -21.16)
+t   30  tags mean  16838.04 (exact  16731.65, z +436.64)  var  1180.5 (exact  1187.2, z  -0.56)  tumbling 0.8663 (exact 0.9077, z -20.22)
+t   40  tags mean  15820.28 (exact  15715.64, z +428.95)  var  1157.3 (exact  1190.3, z  -2.77)  tumbling 0.8636 (exact 0.9025, z -18.60)
+t   50  tags mean  14831.07 (exact  14730.70, z +412.39)  var  1185.2 (exact  1184.6, z  +0.05)  tumbling 0.8510 (exact 0.8883, z -16.76)
+t   60  tags mean  13888.75 (exact  13793.96, z +390.87)  var  1190.1 (exact  1176.2, z  +1.18)  tumbling 0.8286 (exact 0.8671, z -16.05)
+down the slope, planted fault: worst |z| 436.64
+swimmer PASS; planted fault caught; overall PASS  (193 s)
